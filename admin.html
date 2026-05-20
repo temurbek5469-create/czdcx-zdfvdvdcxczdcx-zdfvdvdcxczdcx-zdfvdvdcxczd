@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — TechPro Market</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { background: var(--bg-main); padding: 40px 20px; min-height: 100vh; }
+        .admin-page-container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: var(--bg-surface); 
+            border: 1px solid var(--glass-border); 
+            border-radius: var(--radius-lg); 
+            padding: 30px; 
+            box-shadow: var(--shadow-lg); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+        }
+        .back-to-home { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            margin-bottom: 20px; 
+            color: var(--text-muted); 
+            text-decoration: none; 
+            font-weight: 600; 
+            transition: var(--transition); 
+        }
+        .back-to-home:hover { 
+            color: var(--primary); 
+            transform: translateX(-3px); 
+        }
+    </style>
+</head>
+<body>
+    <div class="mesh-bg">
+        <div class="mesh-orb orb1"></div>
+        <div class="mesh-orb orb2"></div>
+        <div class="mesh-orb orb3"></div>
+    </div>
+    
+    <div class="container" style="position: relative; z-index: 10;">
+        <a href="index.html" class="back-to-home"><i class="fas fa-arrow-left"></i> Asosiy sahifaga qaytish</a>
+        
+        <!-- Admin Panel Section -->
+        <div class="admin-page-container" id="adminPanelSection">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <h2 class="admin-title" style="margin-bottom:0;"><i class="fas fa-cogs" style="margin-right:0.5rem;color:var(--primary);"></i>Admin Panel</h2>
+                <button class="qty-btn" id="logoutBtn" style="padding:8px 16px;width:auto;height:auto;border-radius:6px;font-size:0.9rem;font-weight:600;display:flex;align-items:center;gap:5px;cursor:pointer;">
+                    <i class="fas fa-sign-out-alt"></i> Chiqish
+                </button>
+            </div>
+            <p class="admin-subtitle" style="color:var(--text-muted); margin-bottom: 20px;">Do'konga yangi mahsulotlar qo'shish va ularni boshqarish</p>
+
+            <form id="adminForm">
+                <div class="form-group">
+                    <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Mahsulot nomi</label>
+                    <input type="text" id="pName" placeholder="Masalan: MacBook Pro M4 16\&quot;" required style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-card);color:var(--text-main);">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Kategoriya</label>
+                    <select id="pCategory" required style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-card);color:var(--text-main);">
+                        <option value="Smartfonlar">Smartfonlar</option>
+                        <option value="Noutbuklar">Noutbuklar</option>
+                        <option value="Televizorlar">Televizorlar</option>
+                        <option value="Kiyim-kechak">Kiyim-kechak</option>
+                        <option value="Maktab formasi">Maktab formasi</option>
+                        <option value="Avto mahsulotlar">Avto mahsulotlar</option>
+                        <option value="Quloqchinlar">Quloqchinlar</option>
+                        <option value="Aqlli soatlar">Aqlli soatlar</option>
+                        <option value="Aksessuarlar">Aksessuarlar</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Narxi (so'm)</label>
+                    <input type="number" id="pPrice" placeholder="Masalan: 15000000" required style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-card);color:var(--text-main);">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Eski Narxi (so'm, ixtiyoriy)</label>
+                    <input type="number" id="pOldPrice" placeholder="Masalan: 18000000" style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-card);color:var(--text-main);">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Tavsif</label>
+                    <textarea id="pDesc" placeholder="Mahsulot haqida qisqacha ma'lumot..." rows="3" style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:var(--radius-md);background:var(--bg-card);color:var(--text-main);font-family:inherit;"></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Mahsulot rasmi</label>
+                    <div class="img-upload-area" id="imgUploadArea" style="border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 30px; text-align: center; cursor: pointer; position: relative; overflow: hidden; transition: var(--transition);">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
+                        <div class="upload-text" style="font-weight: 600;">Rasm yuklash yoki bu yerga sudrab o'tish</div>
+                        <div class="upload-hint" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">PNG, JPG, WEBP — max 50MB</div>
+                        <input type="file" id="pImage" accept="image/*" style="display: none;">
+                        <img class="preview-img" id="previewImg" alt="Preview" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; background: var(--bg-surface); display: none; padding: 10px;">
+                    </div>
+                </div>
+                <button type="submit" class="btn-admin-submit" style="width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: white; border: none; border-radius: var(--radius-md); font-weight: 700; font-size: 1rem; margin-top: 20px; cursor: pointer; box-shadow: var(--shadow-md); transition: var(--transition);">
+                    <i class="fas fa-plus-circle"></i> Mahsulotni qo'shish
+                </button>
+            </form>
+
+            <div style="margin-top:3rem; border-top:1px solid var(--border-color); padding-top:2rem;">
+                <h3 style="font-size:1.2rem; margin-bottom:1.5rem; display:flex; align-items:center;"><i class="fas fa-boxes" style="margin-right:0.5rem;color:var(--primary);"></i>Mavjud Mahsulotlar Ro'yxati</h3>
+                <div id="adminProductList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Neon Flying Notification Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Chiqish tugmasi - asosiy sahifaga qaytaradi
+        var logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function() {
+                window.location.href = 'index.html';
+            });
+        }
+
+        // Handle image preview visibility
+        var uploadArea = document.getElementById('imgUploadArea');
+        var previewImg = document.getElementById('previewImg');
+        var fileInput = document.getElementById('pImage');
+        
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    previewImg.style.display = 'block';
+                } else {
+                    previewImg.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

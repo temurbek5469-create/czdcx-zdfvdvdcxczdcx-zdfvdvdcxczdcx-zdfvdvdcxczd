@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish — TechPro Market</title>
+    <link rel="stylesheet" href="style.css?v=50x_v3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        /* Specific Styles for Login Page */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 20px; /* reset main pad */
+            background: var(--bg-main);
+        }
+        
+        .login-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 10;
+            animation: cardSlideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes cardSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-logo a {
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .login-header p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Google button styling - pure premium */
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .google-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: 0.5s;
+        }
+
+        .google-btn:hover::after {
+            left: 100%;
+        }
+
+        .google-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .google-icon-svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: 15px;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: 15px;
+        }
+
+        /* Form styling */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .form-control:focus + i {
+            color: var(--primary);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--text-main);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(112, 0, 255, 0.25);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(112, 0, 255, 0.4);
+        }
+
+        .error-message {
+            background: rgba(255, 92, 0, 0.1);
+            border: 1px solid rgba(255, 92, 0, 0.3);
+            color: var(--secondary);
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            justify-content: center;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            transform: translateX(-3px);
+        }
+
+        /* Premium Google Loading Overlay */
+        .google-loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 9, 19, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .google-loader-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .loader-box {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+            animation: loaderZoomIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes loaderZoomIn {
+            from { transform: scale(0.9) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .google-spinner {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: #4285F4;
+            border-right-color: #EA4335;
+            border-bottom-color: #FBBC05;
+            border-left-color: #34A853;
+            animation: rotateSpinner 1.2s linear infinite;
+            margin: 0 auto 25px auto;
+        }
+
+        @keyframes rotateSpinner {
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .loader-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Success tick animation inside loader */
+        .success-checkmark {
+            width: 70px;
+            height: 70px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            color: #070913;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 240, 154, 0.4);
+            animation: popCheck 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        /* Top Right Theme Toggle in Login */
+        .theme-toggle-login {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-toggle-login:hover {
+            transform: scale(1.08);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Google Account Chooser Styles */
+        .account-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 10px;
+        }
+
+        .account-row:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            background: var(--primary-glow);
+        }
+
+        .account-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .account-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .account-email {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .google-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        .google-modal-overlay.active {
+            display: flex;
+        }
+        .google-modal {
+            background: var(--bg-card);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            animation: formFadeIn 0.3s ease;
+            color: var(--text-main);
+        }
+        .google-modal-header {
+            padding: 30px 20px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .google-modal-header img {
+            width: 40px;
+            margin-bottom: 10px;
+        }
+        .google-modal-header h3 {
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        .google-modal-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .google-account-list {
+            padding: 10px 0;
+        }
+        .google-account-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .google-account-item:last-child {
+            border-bottom: none;
+        }
+        .google-account-item:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        .acc-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #8b5cf6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        .acc-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .acc-email {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .google-modal-footer {
+            padding: 15px 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+        }
+
+        @keyframes formFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Grid Mesh -->
+    <div class="mesh-bg">
+        <div class="mesh-orb orb1"></div>
+        <div class="mesh-orb orb2"></div>
+        <div class="mesh-orb orb3"></div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtnLogin" class="theme-toggle-login" title="Mavzuni almashtirish">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <div class="login-logo">
+            <a href="index.html">⚡ TECHPRO</a>
+        </div>
+
+        <div class="login-header">
+            <h2>Xush kelibsiz!</h2>
+            <p>Xaridni davom ettirish uchun tizimga kiring</p>
+        </div>
+
+        <div class="error-message" id="loginErrorMsg">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText">Xatolik yuz berdi.</span>
+        </div>
+
+        <button type="button" class="google-btn" id="googleLoginBtn" style="margin-bottom: 20px;">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="google-icon-svg" alt="Google">
+            Google orqali kirish
+        </button>
+
+        <div class="divider" style="margin-top: 30px;">Hozircha faqat Google mavjud</div>
+        
+        <a href="index.html" class="back-link" style="margin-top: 30px;">
+            <i class="fas fa-arrow-left"></i> Asosiy sahifaga qaytish
+        </a>
+    </div>
+
+    <!-- Fake Google Modal Overlay -->
+    <div class="google-modal-overlay" id="googleModalOverlay">
+        <div class="google-modal">
+            <div class="google-modal-header">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+                <h3>Google bilan tizimga kirish</h3>
+                <p>TechPro do'konida davom etish uchun hisobni tanlang</p>
+            </div>
+            <div class="google-account-list">
+                <div class="google-account-item" onclick="selectGoogleAccount()">
+                    <div class="acc-avatar">T</div>
+                    <div class="acc-info">
+                        <div class="acc-name">Yuldashev Temurbek</div>
+                        <div class="acc-email">temurbek@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+            <div class="google-modal-footer">
+                <span>O'zbek tili</span>
+                <span>Yordam • Maxfiylik</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Authentication Loader Modal -->
+    <div class="google-loader-overlay" id="adminLoaderOverlay">
+        <div class="loader-box">
+            <!-- Spinner -->
+            <div class="google-spinner" id="adminSpinner"></div>
+            <!-- Success icon -->
+            <div class="success-checkmark" id="adminSuccessCheckmark">
+                <i class="fas fa-check"></i>
+            </div>
+            
+            <h3 class="loader-title" id="adminLoaderTitle">Tizimga kirish...</h3>
+            <p class="loader-subtitle" id="adminLoaderSubtitle">Admin hisobi tekshirilmoqda...</p>
+        </div>
+    </div>
+
+    <!-- Script for Logic -->
+    <script>
+        (function() {
+            // Secret Shortcut: Ctrl + Alt + Shift to Bypass Login
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.altKey && e.shiftKey) {
+                    e.preventDefault();
+                    localStorage.setItem('techAdminLoggedIn', 'true');
+                    localStorage.setItem('techAdminUser', 'AdminBypass');
+                    window.location.href = 'admin.html';
+                }
+            });
+
+            // Theme Sync
+            var currentTheme = localStorage.getItem('techTheme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateThemeIcon(currentTheme);
+
+            var themeToggle = document.getElementById('themeToggleBtnLogin');
+            themeToggle.addEventListener('click', function() {
+                var newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('techTheme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+
+            function updateThemeIcon(theme) {
+                var icon = themeToggle.querySelector('i');
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            }
+
+            window.simulateUserLogin = function(method) {
+                var errMsg = document.getElementById('loginErrorMsg');
+                if (errMsg) errMsg.style.display = 'none';
+                
+                var overlay = document.getElementById('adminLoaderOverlay');
+                var spinner = document.getElementById('adminSpinner');
+                var check = document.getElementById('adminSuccessCheckmark');
+                var title = document.getElementById('adminLoaderTitle');
+                var subtitle = document.getElementById('adminLoaderSubtitle');
+
+                overlay.classList.add('active');
+                spinner.style.display = 'block';
+                check.style.display = 'none';
+                title.textContent = "Tizimga kirish...";
+                subtitle.textContent = "Hisobingiz tasdiqlanmoqda...";
+
+                setTimeout(function() {
+                    spinner.style.display = 'none';
+                    check.style.display = 'flex';
+                    title.textContent = "Muvaffaqiyatli!";
+                    subtitle.textContent = "Xush kelibsiz! Bosh sahifaga o'tilmoqda...";
+
+                    localStorage.setItem('techUserLoggedIn', 'true');
+
+                    setTimeout(function() {
+                        window.location.href = 'index.html';
+                    }, 1200);
+                }, 1000);
+            }
+
+            // ── Real Google Sign-In (Direct OAuth2) ──
+            var GOOGLE_CLIENT_ID = '406322679441-ocan75vrgrkakcm7htdq7jrmr6sjs316.apps.googleusercontent.com';
+            var REDIRECT_URI = window.location.origin + '/login.html';
+
+            // Button click — open Google OAuth popup
+            var googleBtn = document.getElementById('googleLoginBtn');
+            if (googleBtn) {
+                googleBtn.addEventListener('click', function() {
+                    var authUrl = 'https://accounts.google.com/o/oauth2/v2/auth' +
+                        '?client_id=' + encodeURIComponent(GOOGLE_CLIENT_ID) +
+                        '&redirect_uri=' + encodeURIComponent(REDIRECT_URI) +
+                        '&response_type=token' +
+                        '&scope=' + encodeURIComponent('profile email') +
+                        '&prompt=select_account';
+                    window.location.href = authUrl;
+                });
+            }
+
+            // Handle OAuth2 redirect callback (token in URL hash)
+            function handleOAuthCallback() {
+                var hash = window.location.hash;
+                if (!hash || hash.indexOf('access_token') === -1) return;
+
+                var params = {};
+                hash.substring(1).split('&').forEach(function(pair) {
+                    var kv = pair.split('=');
+                    params[kv[0]] = decodeURIComponent(kv[1] || '');
+                });
+
+                if (params.access_token) {
+                    // Clear the hash from URL
+                    history.replaceState(null, '', window.location.pathname);
+
+                    // Fetch user info from Google
+                    fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { 'Authorization': 'Bearer ' + params.access_token }
+                    })
+                    .then(function(res) { return res.json(); })
+                    .then(function(userData) {
+                        localStorage.setItem('techUserLoggedIn', 'true');
+                        localStorage.setItem('techUserName', userData.name || 'Foydalanuvchi');
+                        localStorage.setItem('techUserEmail', userData.email || '');
+                        localStorage.setItem('techUserPhoto', userData.picture || '');
+                        simulateUserLogin('Google');
+                    })
+                    .catch(function() {
+                        localStorage.setItem('techUserLoggedIn', 'true');
+                        localStorage.setItem('techUserName', 'Google Foydalanuvchi');
+                        simulateUserLogin('Google');
+                    });
+                }
+            }
+            handleOAuthCallback();
+
+            window.openGoogleModal = function() {
+                var modal = document.getElementById('googleModalOverlay');
+                if(modal) modal.classList.add('active');
+            }
+
+            window.selectGoogleAccount = function() {
+                var modal = document.getElementById('googleModalOverlay');
+                if(modal) modal.classList.remove('active');
+                simulateUserLogin('Google');
+            }
+
+            var gModal = document.getElementById('googleModalOverlay');
+            if (gModal) {
+                gModal.addEventListener('click', function(e) {
+                    if(e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

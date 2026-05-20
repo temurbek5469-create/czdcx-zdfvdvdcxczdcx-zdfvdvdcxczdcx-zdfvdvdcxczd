@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TechPro Market — O'zbekistondagi eng yirik texnika internet do'koni. Telefonlar, noutbuklar, aksessuarlar va boshqa gadjetlar hamyonbop narxlarda va muddatli to'lovga.">
+    <title>TechPro Market — Kelajak Texnologiyalari Internet Do'koni</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Dynamic Mesh Background Ambient Orbs -->
+    <div class="mesh-bg">
+        <div class="mesh-orb orb1"></div>
+        <div class="mesh-orb orb2"></div>
+        <div class="mesh-orb orb3"></div>
+    </div>
+
+    <!-- ─── Top Bar ─── -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-map-marker-alt"></i> Shahar: <strong>Toshkent</strong></span>
+                <span>Topshirish punktlari</span>
+            </div>
+            <div class="top-bar-right">
+                <a href="#features">Bizning afzalliklarimiz</a>
+                <a href="#contact">Aloqa</a>
+                <a href="#" id="adminShortcutLink" style="font-weight: 600; color: var(--primary);">Hamkorlar uchun</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Main Header (Glassmorphic) ─── -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- Logo -->
+                <a href="#" class="logo-area">
+                    <span class="logo-text">⚡ TECHPRO</span>
+                </a>
+
+                <!-- Catalog Button -->
+                <button class="catalog-trigger-btn" id="catalogTriggerBtn">
+                    <div class="burger-icon">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>Katalog</span>
+                </button>
+
+                <!-- Search Bar with Suggestions -->
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <input type="text" id="searchInput" placeholder="Mahsulotlarni qidirish..." autocomplete="off">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <!-- Suggestions Dropdown -->
+                    <div class="search-suggestions" id="searchSuggestions">
+                        <div class="suggestions-header">Ommabop qidiruvlar</div>
+                        <div class="suggestions-tags">
+                            <span class="tag-item">iPhone 16</span>
+                            <span class="tag-item">MacBook M3</span>
+                            <span class="tag-item">AirPods</span>
+                            <span class="tag-item">Aksessuarlar</span>
+                        </div>
+                        <div class="suggestions-list" id="suggestionsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Theme Toggle Button -->
+                    <button class="theme-toggle-btn" id="themeToggleBtn" title="Mavzuni almashtirish">
+                        <i class="fas fa-moon"></i>
+                    </button>
+
+                    <div class="action-item" id="loginTriggerBtn">
+                        <i class="far fa-user"></i>
+                        <span>Kirish</span>
+                    </div>
+                    <div class="action-item" id="favTriggerBtn">
+                        <i class="far fa-heart"></i>
+                        <span class="action-badge" id="favCount">0</span>
+                        <span>Sevimlilar</span>
+                    </div>
+                    <div class="action-item" id="cartTriggerBtn">
+                        <i class="far fa-shopping-bag"></i>
+                        <span class="action-badge" id="cartCount">0</span>
+                        <span>Savat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── Mega Menu Catalog ─── -->
+    <div class="catalog-menu" id="catalogMenu">
+        <div class="container">
+            <div class="catalog-grid">
+                <!-- Left Categories List -->
+                <div class="catalog-categories" id="catalogCategories">
+                    <!-- Loaded dynamically -->
+                </div>
+                <!-- Right Subcategories Panel -->
+                <div class="catalog-subcategories" id="catalogSubcategories">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+    <!-- ─── Hero Section with Modern Carousel ─── -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="banner-carousel" id="bannerCarousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop" alt="Smartfonlar va gadjetlar">
+                        <div class="slide-content">
+                            <span class="slide-badge">Mavsumiy Chegirmalar</span>
+                            <h2>Kelajak gadjetlari bugun</h2>
+                            <p>Eng so'nggi noutbuklar va smartfonlar 20% gacha chegirlgan narxlar bilan faqat bizda.</p>
+                            <a href="#products" class="slide-btn">Sotib olish <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1496181130204-755241524eab?q=80&w=1200&auto=format&fit=crop" alt="Kompakt jihozlar">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: var(--primary);">Eng zo'r taklif</span>
+                            <h2>Kuchli ish stansiyalari</h2>
+                            <p>Ish va o'yin uchun eng kuchli noutbuklarni 12 oylik foizsiz muddatli to'lovga xarid qiling.</p>
+                            <a href="#products" class="slide-btn" style="background: var(--secondary);">Katalogni ko'rish <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop" alt="Premium Quloqchinlar">
+                        <div class="slide-content">
+                            <span class="slide-badge">Musiqa Olami</span>
+                            <h2>Premium Ovoz Sifati</h2>
+                            <p>Studio Pro va boshqa eng sara simsiz quloqchinlar va akustikalar.</p>
+                            <a href="#products" class="slide-btn">Tanlash <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?q=80&w=1200&auto=format&fit=crop" alt="Aqlli soatlar">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #10b981;">Yangi Avlod</span>
+                            <h2>Aqlli hayot tarzi</h2>
+                            <p>Salomatlik va faollikni kuzatish uchun eng ilg'or aqlli soatlar to'plami.</p>
+                            <a href="#products" class="slide-btn" style="background: #10b981;">Batafsil <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=1200&auto=format&fit=crop" alt="Premium Aksessuarlar">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #f59e0b;">Aksessuarlar</span>
+                            <h2>Mukammal to'ldiruvchilar</h2>
+                            <p>Ishingizni yanada unumli va qulay qiladigan professional aksessuarlar.</p>
+                            <a href="#products" class="slide-btn" style="background: #f59e0b;">Kashf qilish <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 6 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop" alt="Ekstremal o'yin olami">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #ef4444;">Geymerlar uchun</span>
+                            <h2>Ekstremal o'yin olami</h2>
+                            <p>Yuqori FPS va maksimal grafik sozlamalar bilan o'yinlardan zavqlaning.</p>
+                            <a href="#products" class="slide-btn" style="background: #ef4444;">O'yinni boshlash <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 7 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=1200&auto=format&fit=crop" alt="Aqlli Uy Tizimi">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #8b5cf6;">Aqlli Uy</span>
+                            <h2>Kelajak uyingizda</h2>
+                            <p>Uyingiz xavfsizligi va qulayligini masofadan boshqarish imkoniyati.</p>
+                            <a href="#products" class="slide-btn" style="background: #8b5cf6;">Boshqarish <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 8 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?q=80&w=1200&auto=format&fit=crop" alt="Atrof-muhit tovushlari">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #ec4899;">Premium Akustika</span>
+                            <h2>Atrof-muhit tovushlari</h2>
+                            <p>Uyingizni haqiqiy kinoteatr va konsert zaliga aylantiring.</p>
+                            <a href="#products" class="slide-btn" style="background: #ec4899;">Tinglash <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 9 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?q=80&w=1200&auto=format&fit=crop" alt="Portativ Quvvat">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #06b6d4;">Energiya</span>
+                            <h2>Doimiy aloqa kafolati</h2>
+                            <p>Eng yuqori tezlikda zaryadlovchi portativ quvvatlagichlar to'plami.</p>
+                            <a href="#products" class="slide-btn" style="background: #06b6d4;">Sotib olish <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 10 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1200&auto=format&fit=crop" alt="Planshetlar va Ijod">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #14b8a6;">Planshetlar</span>
+                            <h2>Kreativlik chegarasiz</h2>
+                            <p>Istagan joyingizda chizish, yozish va ishlash imkonini beruvchi planshetlar.</p>
+                            <a href="#products" class="slide-btn" style="background: #14b8a6;">Tanlash <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 11 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop" alt="Professional kameralar">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #f43f5e;">Foto & Video</span>
+                            <h2>Eng go'zal lahzalar</h2>
+                            <p>Hayotingizning eng qadrli va baxtli lahzalarini professional darajada muhrlang.</p>
+                            <a href="#products" class="slide-btn" style="background: #f43f5e;">Ko'rish <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <!-- Slide 12 -->
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?q=80&w=1200&auto=format&fit=crop" alt="Simlarsiz Erkinlik">
+                        <div class="slide-content">
+                            <span class="slide-badge" style="background: #3b82f6;">Simsiz texnologiyalar</span>
+                            <h2>Simlarsiz erkinlik</h2>
+                            <p>Maksimal harakat erkinligini beruvchi eng zamonaviy simsiz gadjetlar.</p>
+                            <a href="#products" class="slide-btn" style="background: #3b82f6;">Barchasi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation arrows -->
+                <button class="carousel-arrow prev" id="carouselPrevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-arrow next" id="carouselNextBtn"><i class="fas fa-chevron-right"></i></button>
+
+                <!-- Dots -->
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Popular Categories Section ─── -->
+    <section class="categories-section">
+        <div class="container">
+            <h3 class="section-title">Ommabop kategoriyalar</h3>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Circular/icon category items loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Products Catalog Section ─── -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h3 class="section-title">Bizning mahsulotlar</h3>
+
+            <!-- Category Filter Tabs -->
+            <div class="category-tabs-container" id="categoryTabsContainer">
+                <!-- Loaded dynamically by JS -->
+            </div>
+
+            <!-- Product Cards Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Loaded dynamically by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Premium Features ─── -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-truck"></i></div>
+                    <div class="feature-info">
+                        <h4>Tezkor yetkazib berish</h4>
+                        <p>Toshkent bo'ylab 2 soatda, viloyatlarga 24 soatda yetkazib beramiz</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-shield-alt"></i></div>
+                    <div class="feature-info">
+                        <h4>Kafolatlangan sifat</h4>
+                        <p>Barcha mahsulotlarimizga 1 yillik kafolat va servis xizmati bor</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-percent"></i></div>
+                    <div class="feature-info">
+                        <h4>Qulay muddatli to'lov</h4>
+                        <p>Halol, 12 oylik muddatli to'lov va hech qanday ortiqcha foizlarsiz</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-wrapper"><i class="fas fa-headset"></i></div>
+                    <div class="feature-info">
+                        <h4>24/7 Professional Yordam</h4>
+                        <p>Har qanday savollar yuzasidan qo'llab-quvvatlash markazimizga bog'laning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Shopping Cart Drawer ─── -->
+    <div class="drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3>Xarid savati</h3>
+            <button class="drawer-close-btn" id="cartDrawerCloseBtn">&times;</button>
+        </div>
+        <div class="drawer-body" id="cartDrawerBody">
+            <!-- Loaded dynamically -->
+        </div>
+        <div class="drawer-footer" id="cartDrawerFooter">
+            <div class="cart-total-row">
+                <span>Jami summa:</span>
+                <span class="total-price" id="cartTotalSum">0 so'm</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-check-circle"></i> Buyurtmani rasmiylashtirish
+            </button>
+        </div>
+    </div>
+
+    <!-- ─── Favorites Drawer ─── -->
+    <div class="drawer" id="favDrawer">
+        <div class="drawer-header">
+            <h3>Saralangan mahsulotlar</h3>
+            <button class="drawer-close-btn" id="favDrawerCloseBtn">&times;</button>
+        </div>
+        <div class="drawer-body" id="favDrawerBody">
+            <!-- Loaded dynamically -->
+        </div>
+    </div>
+
+    <!-- ─── Mobile Sticky Bottom Navigation ─── -->
+    <div class="mobile-bottom-nav">
+        <div class="mobile-nav-item active" id="mobileHomeBtn">
+            <i class="fas fa-home"></i>
+            <span>Bosh sahifa</span>
+        </div>
+        <div class="mobile-nav-item" id="mobileCatalogBtn">
+            <i class="fas fa-th-large"></i>
+            <span>Katalog</span>
+        </div>
+        <div class="mobile-nav-item" id="mobileCartBtn">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="action-badge" id="mobileCartCount">0</span>
+            <span>Savat</span>
+        </div>
+        <div class="mobile-nav-item" id="mobileFavBtn">
+            <i class="fas fa-heart"></i>
+            <span class="action-badge" id="mobileFavCount">0</span>
+            <span>Sevimlilar</span>
+        </div>
+        <div class="mobile-nav-item" id="mobileUserBtn">
+            <i class="fas fa-user"></i>
+            <span>Profil</span>
+        </div>
+    </div>
+
+    <!-- ─── 50x Interactive 3D Quick View Popout Modal ─── -->
+    <div class="quick-view-overlay" id="quickViewOverlay">
+        <div class="quick-view-modal" id="quickViewModal">
+            <button class="quick-view-close" id="quickViewCloseBtn">&times;</button>
+            <div class="quick-view-grid">
+                <!-- Media Left -->
+                <div class="quick-view-media">
+                    <span class="quick-view-badge" id="qvBadge">Yangi</span>
+                    <img src="" id="qvImage" alt="Quick view image">
+                </div>
+                <!-- Details Right -->
+                <div class="quick-view-details">
+                    <div class="qv-rating-row" id="qvRatingRow"></div>
+                    <h2 class="qv-title" id="qvTitle">Mahsulot nomi</h2>
+                    <div class="qv-price-row">
+                        <span class="qv-price" id="qvPrice">0 so'm</span>
+                        <span class="qv-old-price" id="qvOldPrice">0 so'm</span>
+                    </div>
+                    <p class="qv-desc" id="qvDesc">Batafsil ma'lumot yuklanmoqda...</p>
+
+                    <!-- Interactive Installment Widget -->
+                    <div class="qv-installment-widget">
+                        <div class="qv-widget-header">
+                            <span><i class="fas fa-calculator"></i> Bo'lib to'lash kalkulyatori</span>
+                            <span class="qv-calculated-cost" id="qvCalculatedCost">0 so'm/oy</span>
+                        </div>
+                        <div class="qv-slider-wrapper">
+                            <input type="range" id="qvInstallmentSlider" min="3" max="24" step="3" value="12">
+                            <div class="qv-slider-labels">
+                                <span>3 oy</span>
+                                <span>6 oy</span>
+                                <span>12 oy</span>
+                                <span>24 oy</span>
+                            </div>
+                        </div>
+                        <div class="qv-calculated-info">
+                            <span>Halol to'lov: <strong>0% ustama</strong></span>
+                            <span>Muddati: <strong id="qvTermLabel">12 oy</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="qv-actions">
+                        <button class="qv-btn-cart" id="qvAddToCartBtn">
+                            <i class="fas fa-shopping-cart"></i> Savatga qo'shish
+                        </button>
+                        <button class="qv-btn-fav" id="qvToggleFavBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Extended Footer ─── -->
+    <footer class="main-footer" id="contact">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo-area" style="margin-bottom: 15px;">
+                        <span class="logo-text">⚡ TECHPRO</span>
+                    </a>
+                    <p>O'zbekistondagi eng zamonaviy va yirik texnologik gadjetlar do'koni. Premium sifat va qulay narxlar kafolati.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Xaridorlar uchun</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Yetkazib berish va to'lov</a></li>
+                        <li><a href="#">Kafolat va qaytarish</a></li>
+                        <li><a href="#">Muddatli to'lov shartlari</a></li>
+                        <li><a href="#">Tez-tez beriladigan savollar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Kategoriyalar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#products">Smartfonlar va planshetlar</a></li>
+                        <li><a href="#products">Noutbuklar va kompyuterlar</a></li>
+                        <li><a href="#products">Simsiz va studio quloqchinlar</a></li>
+                        <li><a href="#products">Aqlli soatlar va aksessuarlar</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Biz bilan bog'lanish</h4>
+                    <ul class="footer-links">
+                        <li><a href="tel:+998901234567"><i class="fas fa-phone"></i> +998 90 123 45 67</a></li>
+                        <li><a href="mailto:info@techpro.uz"><i class="fas fa-envelope"></i> info@techpro.uz</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Toshkent shahri, Amir Temur ko'chasi, 24-uy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 TechPro Market. Barcha huquqlar himoyalangan.</div>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dynamic Neon Flying Notification Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Fly-to-Cart Animation Helper Container -->
+    <div id="flyHelperContainer" style="position:fixed; z-index:999999; pointer-events:none; top:0; left:0; width:100%; height:100%;"></div>
+
+    <!-- Scripts -->
+    <script src="script.js?v=50x_v3"></script>
+
+</body>
+</html>
